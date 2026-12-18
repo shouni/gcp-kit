@@ -11,7 +11,6 @@
 //
 //	store, err := session.NewFirestoreStore(session.FirestoreConfig{
 //		Client: fsClient, Collection: "sessions",
-//		StoreConfig: session.StoreConfig{Secure: true},
 //	})
 //	handler, err := session.New(session.Config{Store: store, ...})
 //	r.Use(auth.Protected(verifier, handler))

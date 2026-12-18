@@ -67,8 +67,9 @@ Response writing with `Accept` negotiation, defensive headers and the web/worker
   * `Lifecycle[T, R]` fixes the life of one job (Prepare → Begin → Validate → Run → Finish). The run-time limit, `Lifecycle.Timeout`, applies to Run only, and Finish (recording and notifying the outcome) is detached from the caller's ctx and always runs exactly once. A panic reaches Finish as `ErrPanicked`.
   * `MetadataFromContext` exposes the retry count and task name, so you can write idempotently against at-least-once delivery.
     The values are the headers Cloud Tasks attaches, as-is, so **confirming the caller is `auth.Require`'s job**.
-  * **Decoding is lenient by default so that type skew during a rolling deploy stays survivable.** Making `WithStrictJSON`
-    the default turns it into a 400, and **Cloud Tasks drops a 4xx task without retrying**.
+  * **Decoding is lenient by default so that type skew during a rolling deploy stays survivable.** With `WithStrictJSON`,
+    a field the running worker does not know yet makes the payload undecodable, and **an undecodable task is logged and
+    dropped with 2xx** (redelivering it would fail the same way), so the task is lost.
 * **`jobstatus`**: recording progress and history in Firestore (`Status` / `Store[T]` / `Recorder`)
   * The "record" alongside `tasks` (enqueue) and `worker` (receive) completes the trio.
   * **`List` pages by offset.** Firestore bills for the documents it skips too, so
@@ -193,7 +194,7 @@ gcp-kit/
 * `golang.org/x/oauth2`: the Google OAuth2 flow
 * `cloud.google.com/go/firestore`: storing sessions and job status
 * `google.golang.org/api/idtoken`: verifying Google OIDC tokens
-* `github.com/shouni/go-utils`: carrying log attributes through `slogctx` (`cloudlog`)
+* `github.com/shouni/go-utils`: carrying log attributes through `slogctx` (`cloudlog`), job ID handling (`jobid`) and the shared `PageMeta` (`paging`) (`jobstatus`)
 
 ---
 

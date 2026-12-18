@@ -68,7 +68,8 @@
   * `MetadataFromContext` で再試行回数やタスク名を参照でき、at-least-once 配信に対して冪等に書けます。
     値は Cloud Tasks が付けるヘッダーそのものなので、**呼び出し元の確認は `auth.Require` の役目**です。
   * **デコードが既定で寛容なのは、ローリングデプロイ中の型のずれを生かすためです。** `WithStrictJSON`
-    を既定にすると 400 になり、**Cloud Tasks は 4xx をリトライせずタスクを破棄**します。
+    では、動いているワーカーがまだ知らないフィールドがあるとペイロードを解釈できず、**解釈できないタスクはログに残して
+    2xx で破棄**されます（再配送しても同じく失敗するため）。つまりそのタスクは失われます。
 * **`jobstatus`**: Firestore による進行状況の記録と履歴（`Status` / `Store[T]` / `Recorder`）
   * `tasks`（投入）・`worker`（受信）に対する「記録」で、三点が揃います。
   * **`List` のページ送りは Offset です。** Firestore は読み飛ばしたぶんも課金するので、
@@ -193,7 +194,7 @@ gcp-kit/
 * `golang.org/x/oauth2`: Google OAuth2 フロー
 * `cloud.google.com/go/firestore`: セッションとジョブ状態の保存
 * `google.golang.org/api/idtoken`: Google OIDC トークンの検証
-* `github.com/shouni/go-utils`: `slogctx` によるログ属性の引き回し（`cloudlog`）
+* `github.com/shouni/go-utils`: `slogctx` によるログ属性の引き回し（`cloudlog`）、ジョブ ID の扱い（`jobid`）と共通の `PageMeta`（`paging`）（`jobstatus`）
 
 ---
 

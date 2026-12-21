@@ -3,8 +3,8 @@ module github.com/shouni/gcp-kit
 go 1.27
 
 require (
-	cloud.google.com/go/cloudtasks v1.21.1
-	cloud.google.com/go/firestore v1.29.2
+	cloud.google.com/go/cloudtasks v1.22.0
+	cloud.google.com/go/firestore v1.30.0
 	github.com/shouni/go-utils v1.8.2
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/api v0.319.0
@@ -40,6 +40,6 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	google.golang.org/genproto v0.0.0-20261123191846-1e707ab9fbc2 // indirect
-	google.golang.org/genproto/googleapis/api v0.0.0-20261123191846-1e707ab9fbc2 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb // indirect
 )
